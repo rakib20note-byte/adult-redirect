@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18+ Content Warning</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #000000, #330000); color: #fff; text-align: center; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .warning-box { background: rgba(0, 0, 0, 0.8); padding: 40px; border-radius: 15px; border: 2px solid #ff0000; max-width: 500px; box-shadow: 0 0 30px rgba(255, 0, 0, 0.5); }
+        h1 { font-size: 36px; color: #ff0000; margin-bottom: 20px; }
+        p { font-size: 18px; line-height: 1.6; margin: 20px 0; }
+        .enter-btn { background: #ff0000; color: white; padding: 15px 40px; font-size: 20px; border: none; border-radius: 8px; cursor: pointer; margin: 20px; transition: 0.3s; }
+        .enter-btn:hover { background: #cc0000; transform: scale(1.05); }
+        .hidden { display: none; }
+        #countdown { font-size: 60px; color: #ff0000; margin: 40px 0; }
+        .loader { border: 8px solid #333; border-top: 8px solid #ff0000; border-radius: 50%; width: 80px; height: 80px; animation: spin 1s linear infinite; margin: 30px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div id="warning" class="warning-box">
+        <h1>🔞 ADULT CONTENT 🔞</h1>
+        <p>You must be 18 years or older to enter this site.</p>
+        <p>This website contains explicit adult material.<br>By entering, you confirm you are of legal age.</p>
+        <button class="enter-btn" onclick="enterSite()">ENTER</button>
+        <button class="enter-btn" onclick="window.location.href='https://www.google.com'">EXIT</button>
+    </div>
+
+    <div id="redirect" class="warning-box hidden">
+        <h1>Loading Hot Content...</h1>
+        <p>Please wait while we redirect you...</p>
+        <div id="countdown">5</div>
+        <div class="loader"></div>
+        <p>Do not refresh or close the page</p>
+    </div>
+
+    <script>
+        function enterSite() {
+            document.getElementById('warning').classList.add('hidden');
+            document.getElementById('redirect').classList.remove('hidden');
+
+            const redirectUrl = "https://www.effectivegatecpm.com/rtsym99ce5?key=d48e7eb51fc7216065009c2a289ee399";
+
+            document.head.insertAdjacentHTML('beforeend', `<meta http-equiv="refresh" content="5;url=${redirectUrl}">`);
+
+            let timeLeft = 5;
+            const countdownElement = document.getElementById('countdown');
+
+            const timer = setInterval(() => {
+                timeLeft--;
+                countdownElement.textContent = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    window.location.href = redirectUrl;
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
